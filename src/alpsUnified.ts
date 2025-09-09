@@ -413,6 +413,20 @@ function toOAS(doc: any) {
     rtn += '    get:\n';
     rtn += `      summary: '${item.text || item.id}'\n`;
     rtn += `      operationId: ${item.id}\n`;
+
+    // --- Fix: parameters of gets ---
+    if (item.descriptor && item.descriptor.length > 0) {
+      rtn += '      parameters:\n';
+      item.descriptor.forEach(function (prop: any) {
+        rtn += `        - name: ${prop.href}\n`;
+        rtn += '          in: query\n';
+        rtn += `          description: ${prop.text || prop.href}\n`;
+        rtn += '          required: false\n';
+        rtn += '          schema:\n';
+        rtn += '            type: string\n';
+      });
+    }
+
     rtn += '      responses:\n';
     rtn += '        200:\n';
     rtn += `          description: ${item.id}\n`;
